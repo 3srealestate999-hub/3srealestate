@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sendLoginAlert } from '@/lib/notify'
 import { auth } from '@/lib/auth'
+import { prisma } from '@/lib/prisma'
 
 export async function POST(req: NextRequest) {
   try {
@@ -26,6 +27,19 @@ export async function POST(req: NextRequest) {
         location = `${geo.city}, ${geo.region}, ${geo.country_name}`
       }
     } catch {}
+    // Record in login history (shown on the super admin Login Activity page)
+    try {
+      await prisma.activityLog.create({
+        data: {
+          userId: session.user.id,
+          action: 'LOGIN',
+          entity: 'User',
+          entityId: session.user.id,
+          metadata: { ip, location, userAgent, email: session.user.email, role },
+        },
+      })
+    } catch {}
+
 
     await sendLoginAlert({
       name: session.user.name || session.user.email || 'Unknown',

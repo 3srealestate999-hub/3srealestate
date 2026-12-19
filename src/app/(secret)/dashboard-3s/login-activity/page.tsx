@@ -1,0 +1,66 @@
+import { redirect } from 'next/navigation'
+import type { Metadata } from 'next'
+import { prisma } from '@/lib/prisma'
+import { auth } from '@/lib/auth'
+
+export const metadata: Metadata = { title: 'Login Activity | 3S Admin' }
+export const dynamic = 'force-dynamic'
+
+export default async function LoginActivityPage() {
+  const session = await auth()
+  if (!session || session.user.role !== 'SUPER_ADMIN') redirect('/dashboard-3s')
+
+  const logs = await prisma.activityLog.findMany({
+    where: { action: 'LOGIN' },
+    orderBy: { createdAt: 'desc' },
+    take: 200,
+    include: { user: { select: { name: true, email: true, role: true } } },
+  })
+
+  // Flag a login when that user has never logged in from this IP before
+  const seen = new Map<string, Set<string>>()
+  const rows = [...logs].reverse().map((l) => {
+    const m = (l.metadata || {}) as Record<string, string>
+    const ip = m.ip || 'Unknown'
+    const set = seen.get(l.userId) ?? new Set<string>()
+    const isNew = seen.has(l.userId) && !set.has(ip)
+    set.add(ip)
+    seen.set(l.userId, set)
+    return { l, m, ip, isNew }
+  }).reverse()
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-heading font-bold text-white">Login Activity</h1>
+        <p className="text-white/40 text-sm mt-1">Recent admin and agent logins (last 200). Logins from a new IP are flagged.</p>
+      </div>
+      <div className="bg-charcoal-900 border border-white/10 rounded-xl overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-white/40 text-xs border-b border-white/10">
+              <th className="p-3">Time (IST)</th><th className="p-3">User</th><th className="p-3">Role</th>
+              <th className="p-3">IP</th><th className="p-3">Location</th><th className="p-3">Device</th><th className="p-3"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.length === 0 && (
+              <tr><td colSpan={7} className="p-6 text-center text-white/40">No logins recorded yet.</td></tr>
+            )}
+            {rows.map(({ l, m, ip, isNew }) => (
+              <tr key={l.id} className="border-b border-white/5 text-white/80">
+                <td className="p-3 whitespace-nowrap">{l.createdAt.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</td>
+                <td className="p-3"><div>{l.user.name || '-'}</div><div className="text-white/40 text-xs">{l.user.email}</div></td>
+                <td className="p-3">{l.user.role.replace('_', ' ')}</td>
+                <td className="p-3 font-mono text-xs">{ip}</td>
+                <td className="p-3">{m.location || 'Unknown'}</td>
+                <td className="p-3 text-xs text-white/50 max-w-[220px] truncate" title={m.userAgent}>{m.userAgent || 'Unknown'}</td>
+                <td className="p-3">{isNew && <span className="text-xs text-red-400 border border-red-500/30 bg-red-500/10 rounded px-2 py-0.5">New IP</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}

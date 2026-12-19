@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { signOut, useSession } from 'next-auth/react'
 import {
   LayoutDashboard, Users, Building2, FileText, Calendar,
-  MessageSquare, Settings, KeyRound, LogOut, TrendingUp, GitBranch, Bell,
+  MessageSquare, Settings, KeyRound, ShieldAlert, LogOut, TrendingUp, GitBranch, Bell,
 } from 'lucide-react'
 
 export function AdminSidebar() {
@@ -30,6 +30,7 @@ export function AdminSidebar() {
     // Settings hidden from agents
     { href: '/dashboard-3s/settings', label: 'Settings', icon: Settings, show: isAdmin },
     { href: '/dashboard-3s/admin-passwords', label: 'Admin Passwords', icon: KeyRound, show: role === 'SUPER_ADMIN' },
+    { href: '/dashboard-3s/login-activity', label: 'Login Activity', icon: ShieldAlert, show: role === 'SUPER_ADMIN' },
   ].filter((item) => item.show)
 
   return (
