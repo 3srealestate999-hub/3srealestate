@@ -44,10 +44,10 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 
 export async function DELETE(_: NextRequest, { params }: { params: { id: string } }) {
   const session = await auth()
+  // Only ADMIN and SUPER_ADMIN can delete — AGENT cannot
   if (!session || !['ADMIN', 'SUPER_ADMIN'].includes(session.user.role as string)) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    return NextResponse.json({ error: 'Not authorized to delete properties' }, { status: 403 })
   }
-
   await prisma.property.delete({ where: { id: params.id } })
   return NextResponse.json({ success: true })
 }

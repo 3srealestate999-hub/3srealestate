@@ -233,3 +233,63 @@ export async function sendContactNotification(data: {
 
   return sendEmail(`📩 Contact Form — ${data.name} | 3S Real Estate`, html)
 }
+
+
+
+export async function sendLoginAlert(data: {
+  name: string
+  email: string
+  role: string
+  ip: string
+  location: string
+  userAgent: string
+  time: string
+}): Promise<boolean> {
+  const isAdmin = ['SUPER_ADMIN', 'ADMIN'].includes(data.role)
+  const roleColor = isAdmin ? '#ef4444' : '#f97316'
+
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #f9f9f9; padding: 20px;">
+      <div style="background: #0f0f0f; padding: 24px; border-radius: 12px 12px 0 0; text-align: center;">
+        <h1 style="color: white; margin: 0; font-size: 22px;">🔐 New Admin Login Detected</h1>
+        <p style="color: rgba(255,255,255,0.6); margin: 8px 0 0; font-size: 14px;">3S Real Estate — Security Alert</p>
+      </div>
+      <div style="background: white; padding: 24px; border-radius: 0 0 12px 12px; border: 1px solid #e5e7eb;">
+        <div style="background: ${roleColor}10; border: 1px solid ${roleColor}30; border-radius: 8px; padding: 12px; margin-bottom: 20px; text-align: center;">
+          <span style="color: ${roleColor}; font-weight: bold;">${data.role.replace('_', ' ')} logged in</span>
+        </div>
+        <table style="width: 100%; border-collapse: collapse;">
+          <tr style="border-bottom: 1px solid #f3f4f6;">
+            <td style="padding: 10px 0; color: #6b7280; font-size: 14px; width: 35%;">👤 Name</td>
+            <td style="padding: 10px 0; color: #111827; font-weight: 600; font-size: 14px;">${data.name}</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f3f4f6;">
+            <td style="padding: 10px 0; color: #6b7280; font-size: 14px;">📧 Email</td>
+            <td style="padding: 10px 0; color: #111827; font-size: 14px;">${data.email}</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f3f4f6;">
+            <td style="padding: 10px 0; color: #6b7280; font-size: 14px;">📍 Location</td>
+            <td style="padding: 10px 0; color: #111827; font-size: 14px;">${data.location}</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f3f4f6;">
+            <td style="padding: 10px 0; color: #6b7280; font-size: 14px;">🌐 IP Address</td>
+            <td style="padding: 10px 0; color: #111827; font-size: 14px;">${data.ip}</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f3f4f6;">
+            <td style="padding: 10px 0; color: #6b7280; font-size: 14px;">💻 Device</td>
+            <td style="padding: 10px 0; color: #111827; font-size: 13px;">${data.userAgent.slice(0, 80)}...</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 0; color: #6b7280; font-size: 14px;">⏰ Time</td>
+            <td style="padding: 10px 0; color: #111827; font-size: 14px;">${data.time}</td>
+          </tr>
+        </table>
+        <div style="margin-top: 20px; padding: 14px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px;">
+          <p style="color: #dc2626; font-size: 13px; margin: 0;">⚠️ If this wasn't you, change your password immediately and contact your developer.</p>
+        </div>
+      </div>
+    </div>
+  `
+
+  return sendEmail(`🔐 Login Alert — ${data.role} | 3S Real Estate`, html)
+}

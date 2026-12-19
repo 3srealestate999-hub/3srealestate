@@ -15,25 +15,36 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
 
   const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
-    setError('')
-    try {
-      const result = await signIn('credentials', {
-        email,
-        password,
-        redirect: false,
-      })
-      if (result?.error) {
-        setError('Invalid email or password.')
-      } else {
-        router.push('/admin')
-        router.refresh()
-      }
-    } finally {
-      setLoading(false)
+  e.preventDefault()
+  setLoading(true)
+  setError('')
+  try {
+    const result = await signIn('credentials', {
+      email,
+      password,
+      redirect: false,
+    })
+    if (result?.error) {
+      setError('Invalid email or password.')
+    } else {
+      // Fire login notification (don't await — don't block redirect)
+      fetch('/api/auth/login-notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: email, // we only have email at this point
+          email,
+          role: 'UNKNOWN', // role resolved server-side
+        }),
+      }).catch(() => {})
+
+      router.push('/dashboard-3s')
+      router.refresh()
     }
+  } finally {
+    setLoading(false)
   }
+}
 
   return (
     <div className="min-h-screen bg-charcoal-950 flex flex-col">

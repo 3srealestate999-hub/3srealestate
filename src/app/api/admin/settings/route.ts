@@ -4,8 +4,9 @@ import { auth } from '@/lib/auth'
 
 export async function POST(req: NextRequest) {
   const session = await auth()
+  // Only ADMIN and SUPER_ADMIN can change settings
   if (!session || !['ADMIN', 'SUPER_ADMIN'].includes(session.user.role as string)) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    return NextResponse.json({ error: 'Not authorized to change settings' }, { status: 403 })
   }
   const body = await req.json()
   await Promise.all(
