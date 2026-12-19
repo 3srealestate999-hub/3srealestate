@@ -236,7 +236,7 @@ npm run lint         # ESLint
 ## 📞 Support
 
 **3S Real Estate**
-- Website: [3srealestate.com](https://3srealestate.com)
+- Website: [3srealestate.com](https://3srealestate.in)
 - Email: info@3srealestate.com
 - Phone: +91-98765-43210
 - WhatsApp: +91-98765-43210
