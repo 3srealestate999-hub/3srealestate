@@ -2,28 +2,35 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { signOut } from 'next-auth/react'
+import { signOut, useSession } from 'next-auth/react'
 import {
   LayoutDashboard, Users, Building2, FileText, Calendar,
-  MessageSquare, Settings, LogOut, TrendingUp, GitBranch, Bell,
+  MessageSquare, Settings, KeyRound, LogOut, TrendingUp, GitBranch, Bell,
 } from 'lucide-react'
-
-const navItems = [
-  { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
-  { href: '/admin/leads', label: 'Leads', icon: Users },
-  { href: '/admin/crm', label: 'CRM Pipeline', icon: GitBranch },
-  { href: '/admin/properties', label: 'Properties', icon: Building2 },
-  { href: '/admin/blogs', label: 'Blogs', icon: FileText },
-  { href: '/admin/appointments', label: 'Appointments', icon: Calendar },
-  { href: '/admin/inquiries', label: 'Inquiries', icon: MessageSquare },
-  { href: '/admin/analytics', label: 'Analytics', icon: TrendingUp },
-  { href: '/admin/settings', label: 'Settings', icon: Settings },
-]
 
 export function AdminSidebar() {
   const pathname = usePathname()
+  const { data: session } = useSession()
+  const role = (session?.user as any)?.role as string
+  const isAgent = role === 'AGENT'
+  const isAdmin = role === 'ADMIN' || role === 'SUPER_ADMIN'
+
   const isActive = (href: string, exact?: boolean) =>
     exact ? pathname === href : pathname.startsWith(href)
+
+  const navItems = [
+    { href: '/dashboard-3s', label: 'Dashboard', icon: LayoutDashboard, exact: true, show: true },
+    { href: '/dashboard-3s/leads', label: 'Leads', icon: Users, show: true },
+    { href: '/dashboard-3s/crm', label: 'CRM Pipeline', icon: GitBranch, show: true },
+    { href: '/dashboard-3s/properties', label: 'Properties', icon: Building2, show: true },
+    { href: '/dashboard-3s/blogs', label: 'Blogs', icon: FileText, show: isAdmin },
+    { href: '/dashboard-3s/appointments', label: 'Appointments', icon: Calendar, show: true },
+    { href: '/dashboard-3s/inquiries', label: 'Inquiries', icon: MessageSquare, show: true },
+    { href: '/dashboard-3s/analytics', label: 'Analytics', icon: TrendingUp, show: isAdmin },
+    // Settings hidden from agents
+    { href: '/dashboard-3s/settings', label: 'Settings', icon: Settings, show: isAdmin },
+    { href: '/dashboard-3s/admin-passwords', label: 'Admin Passwords', icon: KeyRound, show: role === 'SUPER_ADMIN' },
+  ].filter((item) => item.show)
 
   return (
     <aside className="w-64 bg-charcoal-950 border-r border-white/10 min-h-screen flex flex-col">
@@ -34,22 +41,21 @@ export function AdminSidebar() {
           </div>
           <div>
             <p className="text-white font-heading font-bold text-sm leading-none">3S Real Estate</p>
-            <p className="text-white/40 text-xs mt-0.5">Admin Panel</p>
+            <p className="text-white/40 text-xs mt-0.5">
+              {isAgent ? 'Agent Panel' : 'Admin Panel'}
+            </p>
           </div>
         </Link>
       </div>
 
       <nav className="flex-1 p-4 space-y-1">
         {navItems.map(({ href, label, icon: Icon, exact }) => (
-          <Link
-            key={href}
-            href={href}
+          <Link key={href} href={href}
             className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
               isActive(href, exact)
                 ? 'bg-gold-500/15 text-gold-400 border border-gold-500/20'
                 : 'text-white/50 hover:text-white hover:bg-white/5'
-            }`}
-          >
+            }`}>
             <Icon className="w-4 h-4 shrink-0" />
             {label}
           </Link>
