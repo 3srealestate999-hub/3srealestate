@@ -7,6 +7,7 @@ import CredentialsProvider from 'next-auth/providers/credentials'
 import GoogleProvider from 'next-auth/providers/google'
 import bcrypt from 'bcryptjs'
 import { prisma } from './prisma'
+import { headers } from 'next/headers'
 import { getClientIp, isIpBlocked } from './ip-block'
 
 export const authOptions: AuthOptions = {
@@ -85,7 +86,15 @@ export const authOptions: AuthOptions = {
 }
 
 // v5-style helper: works as `await auth()` in server components / route handlers
-export const auth = () => getServerSession(authOptions)
+// Sessions from blocked IPs are treated as signed out, immediately
+export const auth = async () => {
+  const session = await getServerSession(authOptions)
+  if (!session) return session
+  try {
+    if (await isIpBlocked(getClientIp(headers()))) return null
+  } catch {}
+  return session
+}
 
 // NextAuth v4 request handler — used directly in the API route
 export const handlers = NextAuth(authOptions)

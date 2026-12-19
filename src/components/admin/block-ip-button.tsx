@@ -28,6 +28,7 @@ export function BlockIpButton({ ip, blocked }: { ip: string; blocked: boolean })
       router.refresh()
     } catch (e: any) {
       setError(e.message)
+      alert(e.message)
     } finally {
       setBusy(false)
     }

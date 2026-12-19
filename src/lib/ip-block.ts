@@ -23,7 +23,8 @@ export function isValidIp(ip: string): boolean {
   if (ip.length > 45) return false
   const v4 = /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/
   const v6 = /^[0-9a-fA-F:]+$/
-  return v4.test(ip) || (ip.includes(':') && v6.test(ip))
+  const mapped = ip.toLowerCase().startsWith('::ffff:') && v4.test(ip.slice(7))
+  return v4.test(ip) || mapped || (ip.includes(':') && v6.test(ip))
 }
 
 export async function getBlockedIps(): Promise<BlockedIp[]> {

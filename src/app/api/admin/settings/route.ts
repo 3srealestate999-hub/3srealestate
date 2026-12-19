@@ -11,7 +11,9 @@ export async function POST(req: NextRequest) {
   }
   const body = await req.json()
   await Promise.all(
-    Object.entries(body).map(([key, value]) =>
+    Object.entries(body)
+      .filter(([key]) => key !== 'blocked_ips') // managed only via /api/admin/blocked-ips
+      .map(([key, value]) =>
       prisma.siteSettings.upsert({
         where: { key },
         update: { value: value as string },
