@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { auth } from '@/lib/auth'
+import { revalidatePath } from 'next/cache'
 
 export async function POST(req: NextRequest) {
   const session = await auth()
@@ -18,5 +19,6 @@ export async function POST(req: NextRequest) {
       })
     )
   )
+  revalidatePath('/', 'layout')
   return NextResponse.json({ success: true })
 }

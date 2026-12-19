@@ -10,6 +10,12 @@ interface FooterProps {
 }
 
 export function Footer({ config }: FooterProps) {
+  const phonePrimary = config?.phonePrimary || siteConfig.phonePrimary
+  const phoneSecondary = config?.phoneSecondary || siteConfig.phoneSecondary
+  const email = config?.email || siteConfig.email
+  const instagramUrl = config?.instagramUrl || 'https://instagram.com/3srealestate'
+  const youtubeUrl = config?.youtubeUrl || 'https://youtube.com/@3srealestate'
+  const facebookUrl = config?.facebookUrl || 'https://facebook.com/3srealestate'
   return (
     <footer className="bg-charcoal-950 text-white">
       {/* Main footer */}
@@ -30,15 +36,15 @@ export function Footer({ config }: FooterProps) {
               Tricity's most trusted premium real estate platform. Helping thousands find their dream property in Mohali, Chandigarh & Zirakpur.
             </p>
             <div className="flex gap-4">
-              <a href="https://instagram.com/3srealestate" target="_blank" rel="noopener noreferrer"
+              <a href={instagramUrl} target="_blank" rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold-500/20 hover:text-gold-400 transition-all">
                 <Instagram className="w-4 h-4" />
               </a>
-              <a href="https://youtube.com/@3srealestate" target="_blank" rel="noopener noreferrer"
+              <a href={youtubeUrl} target="_blank" rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold-500/20 hover:text-gold-400 transition-all">
                 <Youtube className="w-4 h-4" />
               </a>
-              <a href="https://facebook.com/3srealestate" target="_blank" rel="noopener noreferrer"
+              <a href={facebookUrl} target="_blank" rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold-500/20 hover:text-gold-400 transition-all">
                 <Facebook className="w-4 h-4" />
               </a>
@@ -101,19 +107,19 @@ export function Footer({ config }: FooterProps) {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-gold-400 mt-0.5 shrink-0" />
-                <span className="text-white/60 text-sm">SCO 90-91, sector-86, Preet City, near-HDFC bank, First Floor<br />Mohali Punjab - 140306</span>
+                <span className="text-white/60 text-sm">{config?.address || 'SCO 90-91, sector-86, Preet City, near-HDFC bank, First Floor'}<br />Mohali Punjab - 140306</span>
               </li>
               <li className="flex items-center gap-3">
-                <a href={`tel:${siteConfig.phonePrimary.replace(/\s/g, '')}`} className="text-white/60 hover:text-gold-400 text-sm transition-colors">
-  {siteConfig.phonePrimary}
+                <a href={`tel:${phonePrimary.replace(/\s/g, '')}`} className="text-white/60 hover:text-gold-400 text-sm transition-colors">
+  {phonePrimary}
 </a>
 ...
-<a href={`tel:${siteConfig.phoneSecondary.replace(/\s/g, '')}`} className="text-white/60 hover:text-gold-400 text-sm transition-colors">
-  {siteConfig.phoneSecondary}
+<a href={`tel:${phoneSecondary.replace(/\s/g, '')}`} className="text-white/60 hover:text-gold-400 text-sm transition-colors">
+  {phoneSecondary}
 </a>
 ...
-<a href={`mailto:${siteConfig.email}`} className="text-white/60 hover:text-gold-400 text-sm transition-colors">
-  {siteConfig.email}
+<a href={`mailto:${email}`} className="text-white/60 hover:text-gold-400 text-sm transition-colors">
+  {email}
 </a>
               </li>
             </ul>
