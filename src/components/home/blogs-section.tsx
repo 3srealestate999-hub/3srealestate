@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, Clock } from 'lucide-react'
+import { ArrowRight, Clock, BookOpen } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import { formatDateShort } from '@/lib/utils'
 
@@ -33,13 +33,13 @@ export async function BlogsSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {blogs.map((blog, i) => (
-            <article key={blog.id} className="bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-lg transition-all duration-300 group">
-              <div className="relative h-48 bg-gradient-to-br from-charcoal-800 to-charcoal-900 overflow-hidden">
+            <article key={blog.id} className="bg-white rounded-sm overflow-hidden border border-gold-300/50 hover:border-gold-500 hover:shadow-luxury transition-all duration-300 group">
+              <div className="relative h-48 bg-gray-100 overflow-hidden">
                 {blog.coverImage ? (
                   <Image src={blog.coverImage} alt={blog.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                 ) : (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-4xl">📰</span>
+                  <div className="absolute inset-0 flex items-center justify-center bg-gray-100 border-b border-gold-200/60">
+                    <BookOpen className="w-10 h-10 text-gold-500/70" />
                   </div>
                 )}
                 {blog.category && (

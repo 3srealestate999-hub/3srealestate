@@ -31,7 +31,7 @@ export function HeroSection() {
   return (
     <section className="relative bg-gray-50 pt-20">
       {/* Daylight estate photograph */}
-      <div className="relative h-[58vh] min-h-[380px] overflow-hidden">
+      <div className="relative h-[62vh] min-h-[420px] overflow-hidden">
         <motion.div
           initial={{ scale: 1.08 }}
           animate={{ scale: 1 }}
@@ -41,7 +41,7 @@ export function HeroSection() {
             backgroundImage: `url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1920&q=80')`,
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal-950/10 via-transparent to-gray-50/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-gray-50/90" />
       </div>
 
       {/* Ivory card overlapping the photograph */}
@@ -84,16 +84,16 @@ export function HeroSection() {
           </div>
 
           {/* Search inputs */}
-          <div className="flex flex-col md:flex-row gap-3 text-left">
+          <div className="flex flex-col md:flex-row bg-white border border-gold-300/70 rounded-sm overflow-hidden shadow-sm divide-y md:divide-y-0 md:divide-x divide-gold-200/70 text-left">
             <div className="flex-1 relative">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gold-600" />
               <input
                 type="text"
-                placeholder="Search by locality, project..."
+                placeholder="Search by locality or project..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                className={`${fieldCls} pl-11 pr-4 placeholder-gray-400`}
+                className="w-full bg-transparent py-3.5 pl-11 pr-4 text-charcoal-800 placeholder-gray-400 text-sm focus:outline-none"
               />
             </div>
 
@@ -102,7 +102,7 @@ export function HeroSection() {
               <select
                 value={selectedLocation}
                 onChange={(e) => setSelectedLocation(e.target.value)}
-                className={`${fieldCls} pl-11 pr-8 appearance-none cursor-pointer`}
+                className="w-full bg-transparent py-3.5 pl-11 pr-8 text-charcoal-800 text-sm focus:outline-none appearance-none cursor-pointer"
               >
                 <option value="">All Locations</option>
                 {locations.map((loc) => (
@@ -116,7 +116,7 @@ export function HeroSection() {
               <select
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value)}
-                className={`${fieldCls} px-4 appearance-none cursor-pointer`}
+                className="w-full bg-transparent py-3.5 px-4 text-charcoal-800 text-sm focus:outline-none appearance-none cursor-pointer"
               >
                 {propertyTypes.map((t) => (
                   <option key={t} value={t}>{t}</option>
@@ -127,7 +127,7 @@ export function HeroSection() {
 
             <button
               onClick={handleSearch}
-              className="px-8 py-3.5 rounded-sm bg-charcoal-800 text-white text-sm font-semibold tracking-wide hover:bg-charcoal-700 hover:shadow-luxury active:scale-[0.98] transition-all whitespace-nowrap"
+              className="px-8 py-3.5 bg-charcoal-800 text-white text-sm font-semibold tracking-wider uppercase hover:bg-charcoal-700 transition-colors whitespace-nowrap"
             >
               Search
             </button>

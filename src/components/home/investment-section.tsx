@@ -11,7 +11,7 @@ const opportunities = [
     expectedReturn: '15-18%',
     priceRange: '50L – 2Cr',
     highlight: 'Near Infosys & Wipro campus',
-    tag: '🔥 Hot Zone',
+    tag: 'HOT ZONE',
   },
   {
     location: 'New Chandigarh',
@@ -19,7 +19,7 @@ const opportunities = [
     expectedReturn: '12-15%',
     priceRange: '1.5Cr – 5Cr',
     highlight: 'GMADA approved township',
-    tag: '⭐ Premium',
+    tag: 'PREMIUM',
   },
   {
     location: 'Zirakpur Airport Road',
@@ -27,7 +27,7 @@ const opportunities = [
     expectedReturn: '18-22%',
     priceRange: '30L – 1Cr',
     highlight: 'High footfall, highway frontage',
-    tag: '💎 Best ROI',
+    tag: 'BEST ROI',
   },
   {
     location: 'Kharar – Landran Road',
@@ -35,7 +35,7 @@ const opportunities = [
     expectedReturn: '20-25%',
     priceRange: '15L – 60L',
     highlight: 'Upcoming metro corridor',
-    tag: '📈 High Growth',
+    tag: 'HIGH GROWTH',
   },
 ]
 
@@ -68,7 +68,7 @@ export function InvestmentSection() {
               <div className="flex-1">
                 <div className="flex items-start justify-between gap-2 mb-1">
                   <h3 className="font-heading font-semibold text-charcoal-900">{opp.location}</h3>
-                  <span className="text-xs font-semibold bg-gold-50 text-gold-700 px-2 py-1 rounded-full whitespace-nowrap">{opp.tag}</span>
+                  <span className="text-[10px] font-semibold uppercase tracking-widest bg-gold-50 border border-gold-300/60 text-gold-800 px-2.5 py-1 rounded-sm whitespace-nowrap">{opp.tag}</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-gray-500 text-xs mb-3">
                   <MapPin className="w-3.5 h-3.5" />

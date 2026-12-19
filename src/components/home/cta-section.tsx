@@ -31,16 +31,16 @@ export function CTASection() {
             <div className="flex flex-wrap justify-center gap-4">
               <a
                 href={getPhoneLink()}
-                className="flex items-center gap-2 bg-white text-gold-700 font-semibold px-7 py-3.5 rounded-lg hover:bg-white/90 transition-colors shadow-lg"
+                className="flex items-center gap-2 bg-white text-charcoal-800 font-semibold px-7 py-3.5 rounded-sm hover:bg-gray-50 transition-colors shadow-lg"
               >
-                <Phone className="w-5 h-5" />
+                <Phone className="w-5 h-5 text-gold-600" />
                 Call Now
               </a>
               <a
                 href={getWhatsAppLink('Hi! I want to discuss a property.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-green-500 text-white font-semibold px-7 py-3.5 rounded-lg hover:bg-green-600 transition-colors shadow-lg"
+                className="flex items-center gap-2 bg-white/15 border border-white/40 text-white font-semibold px-7 py-3.5 rounded-sm hover:bg-white/25 transition-colors backdrop-blur-sm"
               >
                 <MessageCircle className="w-5 h-5" />
                 WhatsApp
