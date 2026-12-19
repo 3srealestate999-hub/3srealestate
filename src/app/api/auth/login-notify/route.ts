@@ -1,10 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sendLoginAlert } from '@/lib/notify'
+import { auth } from '@/lib/auth'
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json()
-    const ip =
+    // Identity comes from the verified session, never from the request body
+        const session = await auth()
+        const role = session?.user?.role as string | undefined
+        if (!session || !role || !['ADMIN', 'SUPER_ADMIN', 'AGENT'].includes(role)) {
+          return NextResponse.json({ skipped: true })
+        }
+        const ip =
       req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
       req.headers.get('x-real-ip') ||
       'Unknown'
@@ -22,9 +28,9 @@ export async function POST(req: NextRequest) {
     } catch {}
 
     await sendLoginAlert({
-      name: body.name,
-      email: body.email,
-      role: body.role,
+      name: session.user.name || session.user.email || 'Unknown',
+      email: session.user.email || 'Unknown',
+      role: role.replace('_', ' '),
       ip,
       location,
       userAgent,
