@@ -85,7 +85,7 @@ export default function EditPropertyPage({ params }: { params: { id: string } })
       })
       const json = await res.json()
       if (res.ok) {
-        router.push('/admin/properties')
+        router.push('/dashboard-3s/properties')
       } else {
         setError(json.error || 'Failed to update property')
       }

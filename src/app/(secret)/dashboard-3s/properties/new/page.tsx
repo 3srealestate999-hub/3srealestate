@@ -52,7 +52,7 @@ export default function NewPropertyPage() {
       })
       const json = await res.json()
       if (res.ok) {
-        router.push('/admin/properties')
+        router.push('/dashboard-3s/properties')
       } else {
         setError(json.error || 'Failed to create property')
       }

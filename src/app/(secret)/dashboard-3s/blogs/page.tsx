@@ -19,7 +19,7 @@ export default async function AdminBlogsPage() {
           <h1 className="text-2xl font-heading font-bold text-white">Blogs</h1>
           <p className="text-white/40 text-sm mt-1">{blogs.length} articles</p>
         </div>
-        <Link href="/admin/blogs/new"
+        <Link href="/dashboard-3s/blogs/new"
           className="flex items-center gap-2 bg-gold-gradient text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-gold">
           <Plus className="w-4 h-4" /> New Article
         </Link>
@@ -63,7 +63,7 @@ export default async function AdminBlogsPage() {
                         <Eye className="w-4 h-4" />
                       </Link>
                     )}
-                    <Link href={`/admin/blogs/${blog.id}/edit`}
+                    <Link href={`/dashboard-3s/blogs/${blog.id}/edit`}
                       className="text-gold-400 hover:text-gold-300 transition-colors">
                       <Edit className="w-4 h-4" />
                     </Link>

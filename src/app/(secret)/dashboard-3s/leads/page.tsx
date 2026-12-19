@@ -45,25 +45,24 @@ export default async function LeadsPage({ searchParams }: PageProps) {
         <div className="flex items-center gap-2">
           <span className="text-white/40 text-xs">Score:</span>
           {scores.map((s) => (
-            <Link key={s} href={`/admin/leads?score=${s}${searchParams.status ? `&status=${searchParams.status}` : ''}`}
+            <Link key={s} href={`/dashboard-3s/leads?score=${s}${searchParams.status ? `&status=${searchParams.status}` : ''}`}
               className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors border ${
                 searchParams.score === s ? getLeadScoreColor(s) : 'border-white/10 text-white/40 hover:text-white'}`}>
               {s}
             </Link>
           ))}
-          {searchParams.score && <Link href="/admin/leads" className="text-white/30 text-xs hover:text-white">Clear</Link>}
+          {searchParams.score && <Link href="/dashboard-3s/leads" className="text-white/30 text-xs hover:text-white">Clear</Link>}
         </div>
-        <div className="flex items-center gap-2">
+        <form method="get" action="/dashboard-3s/leads" className="flex items-center gap-2">
+          {searchParams.score && <input type="hidden" name="score" value={searchParams.score} />}
           <span className="text-white/40 text-xs">Status:</span>
-          <select
-            defaultValue={searchParams.status || ''}
-            className="bg-charcoal-800 border border-white/10 rounded-lg px-3 py-1 text-white text-xs focus:outline-none"
-            onChange={(e) => { if (typeof window !== 'undefined') window.location.href = `/admin/leads?status=${e.target.value}` }}
-          >
+          <select name="status" defaultValue={searchParams.status || ''}
+            className="bg-charcoal-800 border border-white/10 rounded-lg px-3 py-1 text-white text-xs focus:outline-none">
             <option value="">All Statuses</option>
             {statuses.map((s) => <option key={s} value={s}>{s.replace('_', ' ')}</option>)}
           </select>
-        </div>
+          <button type="submit" className="px-3 py-1 rounded-lg text-xs font-semibold border border-white/10 text-white/70 hover:text-white">Apply</button>
+        </form>
       </div>
 
       {/* Table */}
@@ -119,7 +118,7 @@ export default async function LeadsPage({ searchParams }: PageProps) {
         {pages > 1 && (
           <div className="flex justify-center gap-2 p-4 border-t border-white/10">
             {Array.from({ length: pages }, (_, i) => i + 1).map((p) => (
-              <Link key={p} href={`/admin/leads?page=${p}${searchParams.score ? `&score=${searchParams.score}` : ''}`}
+              <Link key={p} href={`/dashboard-3s/leads?page=${p}${searchParams.score ? `&score=${searchParams.score}` : ''}`}
                 className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-medium transition-colors ${
                   p === page ? 'bg-gold-gradient text-white' : 'bg-white/5 text-white/50 hover:text-white'}`}>
                 {p}

@@ -82,7 +82,7 @@ export default function AdminPropertiesPage() {
           <h1 className="text-2xl font-heading font-bold text-white">Properties</h1>
           <p className="text-white/40 text-sm mt-1">{total} listings</p>
         </div>
-        <Link href="/admin/properties/new"
+        <Link href="/dashboard-3s/properties/new"
           className="flex items-center gap-2 bg-gold-gradient text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-gold hover:shadow-gold-lg transition-all">
           <Plus className="w-4 h-4" /> Add Property
         </Link>
@@ -108,7 +108,7 @@ export default function AdminPropertiesPage() {
       ) : properties.length === 0 ? (
         <div className="text-center py-20 text-white/30">
           No properties found.{' '}
-          <Link href="/admin/properties/new" className="text-gold-400 hover:text-gold-300">Add one →</Link>
+          <Link href="/dashboard-3s/properties/new" className="text-gold-400 hover:text-gold-300">Add one →</Link>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -139,7 +139,7 @@ export default function AdminPropertiesPage() {
                     className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-white/5 hover:bg-white/10 text-white/60 hover:text-white rounded-lg text-xs transition-colors">
                     <Eye className="w-3.5 h-3.5" /> View
                   </Link>
-                  <Link href={`/admin/properties/${p.id}/edit`}
+                  <Link href={`/dashboard-3s/properties/${p.id}/edit`}
                     className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-gold-500/10 hover:bg-gold-500/20 text-gold-400 rounded-lg text-xs transition-colors">
                     <Edit className="w-3.5 h-3.5" /> Edit
                   </Link>

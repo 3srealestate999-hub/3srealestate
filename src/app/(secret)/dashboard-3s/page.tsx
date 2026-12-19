@@ -78,7 +78,7 @@ export default async function AdminDashboard() {
         <div className="bg-charcoal-900 border border-white/10 rounded-xl overflow-hidden">
           <div className="flex items-center justify-between p-5 border-b border-white/10">
             <h2 className="text-white font-semibold">Recent Leads</h2>
-            <Link href="/admin/leads" className="text-gold-400 text-xs hover:text-gold-300 flex items-center gap-1">
+            <Link href="/dashboard-3s/leads" className="text-gold-400 text-xs hover:text-gold-300 flex items-center gap-1">
               View all <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -111,7 +111,7 @@ export default async function AdminDashboard() {
         <div className="bg-charcoal-900 border border-white/10 rounded-xl overflow-hidden">
           <div className="flex items-center justify-between p-5 border-b border-white/10">
             <h2 className="text-white font-semibold">Recent Inquiries</h2>
-            <Link href="/admin/inquiries" className="text-gold-400 text-xs hover:text-gold-300 flex items-center gap-1">
+            <Link href="/dashboard-3s/inquiries" className="text-gold-400 text-xs hover:text-gold-300 flex items-center gap-1">
               View all <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
