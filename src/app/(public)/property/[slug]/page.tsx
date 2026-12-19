@@ -82,7 +82,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                 <div className="text-right">
                   <p className="text-3xl font-heading font-bold text-gold-600">{price}</p>
                   {property.purpose === 'RENT' && <p className="text-gray-400 text-xs">per month</p>}
-                  {property.investmentReturn && (
+                  {!!property.investmentReturn && (
                     <p className="text-green-600 text-sm font-semibold mt-1">📈 {property.investmentReturn}% Expected Returns</p>
                   )}
                 </div>
@@ -90,19 +90,19 @@ export default async function PropertyDetailPage({ params }: Props) {
 
               {/* Specs */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-gray-100">
-                {property.bedrooms && (
+                {!!property.bedrooms && (
                   <div className="flex items-center gap-2">
                     <div className="w-9 h-9 bg-blue-50 rounded-lg flex items-center justify-center"><Bed className="w-4 h-4 text-blue-500" /></div>
                     <div><p className="text-xs text-gray-400">Bedrooms</p><p className="font-semibold text-charcoal-800">{property.bedrooms} BHK</p></div>
                   </div>
                 )}
-                {property.bathrooms && (
+                {!!property.bathrooms && (
                   <div className="flex items-center gap-2">
                     <div className="w-9 h-9 bg-green-50 rounded-lg flex items-center justify-center"><Bath className="w-4 h-4 text-green-500" /></div>
                     <div><p className="text-xs text-gray-400">Bathrooms</p><p className="font-semibold text-charcoal-800">{property.bathrooms}</p></div>
                   </div>
                 )}
-                {property.parking && (
+                {!!property.parking && (
                   <div className="flex items-center gap-2">
                     <div className="w-9 h-9 bg-purple-50 rounded-lg flex items-center justify-center"><Car className="w-4 h-4 text-purple-500" /></div>
                     <div><p className="text-xs text-gray-400">Parking</p><p className="font-semibold text-charcoal-800">{property.parking}</p></div>

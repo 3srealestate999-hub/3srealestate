@@ -85,7 +85,7 @@ export function PropertyCard({ property, index = 0, className }: PropertyCardPro
           )}
           <span className={cn(
             'text-[10px] font-semibold px-2 py-1 rounded-full backdrop-blur-sm',
-            typeColors[property.type] || 'bg-gray-500/20 text-gray-300'
+            'bg-charcoal-900/75 text-white backdrop-blur-md border border-white/20'
           )}>
             {property.type.charAt(0) + property.type.slice(1).toLowerCase()}
           </span>
@@ -139,13 +139,13 @@ export function PropertyCard({ property, index = 0, className }: PropertyCardPro
 
         {/* Specs */}
         <div className="flex items-center gap-4 py-3 border-t border-b border-gray-100 mb-3">
-          {property.bedrooms && (
+          {!!property.bedrooms && (
             <div className="flex items-center gap-1.5 text-gray-600">
               <Bed className="w-3.5 h-3.5" />
               <span className="text-xs font-medium">{property.bedrooms} Bed</span>
             </div>
           )}
-          {property.bathrooms && (
+          {!!property.bathrooms && (
             <div className="flex items-center gap-1.5 text-gray-600">
               <Bath className="w-3.5 h-3.5" />
               <span className="text-xs font-medium">{property.bathrooms} Bath</span>
@@ -164,7 +164,7 @@ export function PropertyCard({ property, index = 0, className }: PropertyCardPro
         </div>
 
         {/* Investment return */}
-        {property.investmentReturn && (
+        {!!property.investmentReturn && property.investmentReturn > 0 && (
           <div className="mb-3 flex items-center gap-2 bg-green-50 rounded-lg px-3 py-2">
             <span className="text-green-600 text-xs font-semibold">
               📈 {property.investmentReturn}% Expected Returns

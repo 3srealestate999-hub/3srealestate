@@ -59,9 +59,9 @@ const phoneLink = `tel:${phone.replace(/[\s-]/g, '')}`
 
   const navBg = isHome
     ? isScrolled
-      ? 'bg-charcoal-950/95 backdrop-blur-xl border-b border-white/10'
-      : 'bg-transparent'
-    : 'bg-charcoal-950/95 backdrop-blur-xl border-b border-white/10'
+      ? 'bg-gray-50/95 backdrop-blur-xl border-b border-gold-300/50 shadow-sm'
+      : 'bg-gray-50/95 backdrop-blur-xl border-b border-gold-300/50'
+    : 'bg-gray-50/95 backdrop-blur-xl border-b border-gold-300/50 shadow-sm'
 
   return (
     <header className={cn('fixed top-0 left-0 right-0 z-50 transition-all duration-500', navBg)}>
@@ -74,10 +74,10 @@ const phoneLink = `tel:${phone.replace(/[\s-]/g, '')}`
               <span className="text-white font-heading font-bold text-lg">3S</span>
             </div>
             <div className="flex flex-col">
-              <span className="text-white font-heading font-bold text-xl leading-none">
+              <span className="text-charcoal-800 font-heading font-bold text-xl leading-none">
                 3S Real Estate
               </span>
-              <span className="text-gold-400 text-xs tracking-widest">
+              <span className="text-gold-600 text-[10px] tracking-[0.25em]">
                 SMART • SECURE • SOPHISTICATED
               </span>
             </div>
@@ -96,7 +96,7 @@ const phoneLink = `tel:${phone.replace(/[\s-]/g, '')}`
                   href={link.href}
                   className={cn(
                     'flex items-center gap-1 px-4 py-2 text-sm font-medium rounded-sm transition-colors',
-                    pathname === link.href ? 'text-gold-400' : 'text-white/80 hover:text-white'
+                    pathname === link.href ? 'text-gold-600' : 'text-charcoal-700 hover:text-gold-600'
                   )}
                 >
                   {link.label}
@@ -110,13 +110,13 @@ const phoneLink = `tel:${phone.replace(/[\s-]/g, '')}`
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute top-full left-0 mt-1 w-52 bg-charcoal-900 border border-white/10 rounded-lg shadow-luxury overflow-hidden"
+                      className="absolute top-full left-0 mt-1 w-52 bg-gray-50 border border-gold-300/50 rounded-sm shadow-luxury overflow-hidden"
                     >
                       {link.children.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
-                          className="block px-4 py-2.5 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors"
+                          className="block px-4 py-2.5 text-sm text-charcoal-700 hover:text-gold-700 hover:bg-gold-50 transition-colors"
                         >
                           {child.label}
                         </Link>
@@ -132,23 +132,23 @@ const phoneLink = `tel:${phone.replace(/[\s-]/g, '')}`
           <div className="hidden lg:flex items-center gap-3">
             <a
               href={phoneLink}
-              className="flex items-center gap-2 text-white/80 hover:text-gold-400 transition-colors text-sm"
+              className="flex items-center gap-2 text-charcoal-700 hover:text-gold-600 transition-colors text-sm"
             >
               <Phone className="w-4 h-4" />
               <span>{phone}</span>
             </a>
             <Link
               href="/contact"
-              className="bg-gold-gradient text-white font-semibold px-5 py-2.5 rounded-sm text-sm hover:shadow-gold transition-all"
+              className="bg-charcoal-800 text-white font-semibold px-5 py-2.5 rounded-sm text-sm hover:bg-charcoal-700 hover:shadow-luxury transition-all"
             >
-              Get Free Consultation
+              Enquire
             </Link>
           </div>
 
           {/* Mobile menu button */}
           <button
             onClick={() => setIsMobileOpen(!isMobileOpen)}
-            className="lg:hidden text-white p-2"
+            className="lg:hidden text-charcoal-800 p-2"
           >
             {isMobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -163,7 +163,7 @@ const phoneLink = `tel:${phone.replace(/[\s-]/g, '')}`
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-charcoal-950 border-t border-white/10"
+            className="lg:hidden bg-gray-50 border-t border-gold-300/50"
           >
             <div className="container mx-auto px-4 py-4 flex flex-col gap-1">
               {navLinks.map((link) => (
@@ -174,20 +174,20 @@ const phoneLink = `tel:${phone.replace(/[\s-]/g, '')}`
                     className={cn(
                       'block px-4 py-3 text-sm font-medium rounded-lg transition-colors',
                       pathname === link.href
-                        ? 'text-gold-400 bg-gold-500/10'
-                        : 'text-white/80 hover:text-white hover:bg-white/5'
+                        ? 'text-gold-700 bg-gold-100'
+                        : 'text-charcoal-700 hover:text-gold-700 hover:bg-gold-50'
                     )}
                   >
                     {link.label}
                   </Link>
                   {link.children && (
-                    <div className="ml-4 border-l border-white/10 pl-4 mt-1 mb-2 flex flex-col gap-1">
+                    <div className="ml-4 border-l border-gold-300/60 pl-4 mt-1 mb-2 flex flex-col gap-1">
                       {link.children.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
                           onClick={() => setIsMobileOpen(false)}
-                          className="block px-3 py-2 text-xs text-white/50 hover:text-white/80 transition-colors"
+                          className="block px-3 py-2 text-xs text-gray-500 hover:text-gold-700 transition-colors"
                         >
                           {child.label}
                         </Link>
@@ -196,8 +196,8 @@ const phoneLink = `tel:${phone.replace(/[\s-]/g, '')}`
                   )}
                 </div>
               ))}
-              <div className="mt-4 pt-4 border-t border-white/10 flex flex-col gap-3">
-                <a href={phoneLink} className="flex items-center gap-2 text-white/80 px-4">
+              <div className="mt-4 pt-4 border-t border-gold-300/50 flex flex-col gap-3">
+                <a href={phoneLink} className="flex items-center gap-2 text-charcoal-700 px-4">
                   <Phone className="w-4 h-4 text-gold-400" />
                   <span className="text-sm">{phone}</span>
                 </a>
@@ -206,7 +206,7 @@ const phoneLink = `tel:${phone.replace(/[\s-]/g, '')}`
                   onClick={() => setIsMobileOpen(false)}
                   className="bg-gold-gradient text-white font-semibold text-center text-sm py-3 rounded-lg"
                 >
-                  Get Free Consultation
+                  Enquire
                 </Link>
               </div>
             </div>

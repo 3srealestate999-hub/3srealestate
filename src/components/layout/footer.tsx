@@ -107,24 +107,23 @@ export function Footer({ config }: FooterProps) {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-gold-400 mt-0.5 shrink-0" />
-                <span className="text-white/60 text-sm">{config?.address || 'SCO 90-91, sector-86, Preet City, near-HDFC bank, First Floor'}<br />Mohali Punjab - 140306</span>
+                <span className="text-white/60 text-sm">{config?.address || 'SCO 90-91, sector-86, Preet City, near-HDFC bank, First Floor'}<br />Mohali, Punjab 140306</span>
               </li>
               <li className="flex items-center gap-3">
-                <a href={`tel:${phonePrimary.replace(/\s/g, '')}`} className="text-white/60 hover:text-gold-400 text-sm transition-colors">
-  {phonePrimary}
-</a>
-...
-<a href={`tel:${phoneSecondary.replace(/\s/g, '')}`} className="text-white/60 hover:text-gold-400 text-sm transition-colors">
-  {phoneSecondary}
-</a>
-...
-<a href={`mailto:${email}`} className="text-white/60 hover:text-gold-400 text-sm transition-colors">
-  {email}
-</a>
+                <Phone className="w-4 h-4 text-gold-400 shrink-0" />
+                <a href={`tel:${phonePrimary.replace(/\s/g, '')}`} className="text-white/70 hover:text-gold-400 text-sm transition-colors">{phonePrimary}</a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="w-4 h-4 text-gold-400 shrink-0" />
+                <a href={`tel:${phoneSecondary.replace(/\s/g, '')}`} className="text-white/70 hover:text-gold-400 text-sm transition-colors">{phoneSecondary}</a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="w-4 h-4 text-gold-400 shrink-0" />
+                <a href={`mailto:${email}`} className="text-white/70 hover:text-gold-400 text-sm transition-colors break-all">{email}</a>
               </li>
             </ul>
             <div className="mt-6">
-              <p className="text-white/40 text-xs mb-3">Office Hours</p>
+              <p className="text-white/60 text-xs mb-3">Office Hours</p>
               <p className="text-white/60 text-sm">Mon – Sat: 10:00 AM – 7:00 PM</p>
               <p className="text-white/60 text-sm">Sun: By Appointment</p>
             </div>
@@ -135,10 +134,10 @@ export function Footer({ config }: FooterProps) {
       {/* Bottom bar */}
       <div className="border-t border-white/10">
         <div className="container mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-white/40 text-sm text-center md:text-left">
+          <p className="text-white/60 text-sm text-center md:text-left">
             © {new Date().getFullYear()} 3S Real Estate. All rights reserved. | RERA Registered
           </p>
-          <p className="text-white/30 text-xs">
+          <p className="text-white/50 text-xs">
             Designed with ♥ for Tricity's finest properties
           </p>
         </div>
