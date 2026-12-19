@@ -72,11 +72,16 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Page header */}
-      <div className="bg-charcoal-950 pt-8 pb-12">
+      <div className="bg-charcoal-900 border-b border-gold-400/30 pt-10 pb-14">
         <div className="container mx-auto px-4">
-          <p className="text-gold-400 text-xs uppercase tracking-widest mb-2">Explore Properties</p>
-          <h1 className="text-3xl md:text-4xl font-heading font-bold text-white mb-1">{heading}</h1>
-          <p className="text-white/50 text-sm">{total} properties found</p>
+          <p className="text-gold-300 text-xs uppercase tracking-[0.28em] mb-2">Curated Portfolio</p>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h1 className="text-3xl md:text-4xl font-heading font-bold text-white">{heading}</h1>
+            <span className="text-xs font-medium text-gold-200 border border-gold-400/40 bg-charcoal-950/50 px-3 py-1.5 rounded-full">
+              {total} {total === 1 ? 'property' : 'properties'} available
+            </span>
+          </div>
+          <div className="h-px w-16 bg-gold-400/70 mt-4" />
         </div>
       </div>
 

@@ -58,9 +58,9 @@ export function InvestmentSection() {
               key={opp.location}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="relative flex gap-4 p-6 border border-gray-100 rounded-xl hover:border-gold-300 hover:shadow-lg transition-all duration-300 group bg-white"
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ delay: i * 0.06 }}
+              className="relative flex gap-4 p-6 border border-gold-300/50 rounded-sm hover:border-gold-500 hover:-translate-y-1 hover:shadow-luxury transition-all duration-300 group bg-white"
             >
               <div className="w-12 h-12 bg-gold-50 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-gold-100 transition-colors">
                 <BarChart3 className="w-6 h-6 text-gold-600" />

@@ -67,9 +67,9 @@ export function WhyChooseUs() {
               key={feature.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="group p-6 rounded-xl border border-gray-100 hover:border-gold-200 hover:shadow-lg transition-all duration-300 bg-white"
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ delay: i * 0.06 }}
+              className="group p-6 rounded-sm border border-gold-300/50 hover:border-gold-500 hover:-translate-y-1 hover:shadow-luxury transition-all duration-300 bg-white"
             >
               <div className={`w-12 h-12 ${feature.bg} rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                 <feature.icon className={`w-6 h-6 ${feature.color}`} />
