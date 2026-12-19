@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
 import { auth } from '@/lib/auth'
 import { AdminPasswords } from '@/components/admin/admin-passwords'
+import { MyPasswordForm } from '@/components/admin/my-password-form'
 
 export const metadata: Metadata = { title: 'Admin Passwords | 3S Admin' }
 export const dynamic = 'force-dynamic'
@@ -21,8 +22,9 @@ export default async function AdminPasswordsPage() {
     <div className="space-y-6 max-w-2xl">
       <div>
         <h1 className="text-2xl font-heading font-bold text-white">Admin Passwords</h1>
-        <p className="text-white/40 text-sm mt-1">Reset login passwords for admin and agent accounts</p>
+        <p className="text-white/40 text-sm mt-1">Change your own password and reset passwords for admin and agent accounts</p>
       </div>
+      <MyPasswordForm />
       <AdminPasswords users={users} />
     </div>
   )
