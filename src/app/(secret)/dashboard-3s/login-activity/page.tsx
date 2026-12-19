@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { auth } from '@/lib/auth'
 import { getBlockedIps } from '@/lib/ip-block'
 import { BlockIpButton } from '@/components/admin/block-ip-button'
+import { BlockIpForm } from '@/components/admin/block-ip-form'
 
 export const metadata: Metadata = { title: 'Login Activity | 3S Admin' }
 export const dynamic = 'force-dynamic'
@@ -43,6 +44,7 @@ export default async function LoginActivityPage() {
       </div>
       <div className="bg-charcoal-900 border border-white/10 rounded-xl p-4 space-y-2">
         <p className="text-white font-semibold text-sm">Blocked IPs ({blocked.length})</p>
+        <BlockIpForm />
         {blocked.length === 0 && <p className="text-white/40 text-sm">No IPs blocked.</p>}
         {blocked.map((b) => (
           <div key={b.ip} className="flex items-center justify-between text-sm text-white/80">
