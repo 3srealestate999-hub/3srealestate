@@ -1,5 +1,6 @@
 // src/lib/validations.ts
 import { z } from 'zod'
+import { isValidYouTubeUrl } from './youtube'
 
 export const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -52,7 +53,7 @@ export const appointmentSchema = z.object({
 export const propertySchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters'),
   description: z.string().min(50, 'Description must be at least 50 characters'),
-  type: z.enum(['RESIDENTIAL', 'COMMERCIAL', 'PLOT', 'FLAT', 'RENTAL', 'AGRICULTURAL', 'VILLA', 'LUXURY']),
+  type: z.enum(['RESIDENTIAL', 'COMMERCIAL', 'PLOT', 'FLAT', 'RENTAL', 'AGRICULTURAL', 'VILLA', 'LUXURY', 'KOTHI']),
   purpose: z.enum(['SALE', 'RENT', 'INVESTMENT']),
   status: z.enum(['AVAILABLE', 'SOLD', 'UNDER_NEGOTIATION', 'COMING_SOON']).default('AVAILABLE'),
   price: z.number().positive('Price must be positive'),
@@ -69,6 +70,7 @@ export const propertySchema = z.object({
   locality: z.string().min(2, 'Locality is required'),
   address: z.string().min(10, 'Full address required'),
   builderName: z.string().optional(),
+  videoUrl: z.string().optional().refine((v) => isValidYouTubeUrl(v), 'Enter a valid YouTube link'),
   coverImage: z.string().url('Valid image URL required'),
   isFeatured: z.boolean().default(false),
   isLuxury: z.boolean().default(false),

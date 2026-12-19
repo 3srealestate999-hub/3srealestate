@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { auth } from '@/lib/auth'
 import { slugify } from '@/lib/utils'
+import { isValidYouTubeUrl } from '@/lib/youtube'
 
 export async function POST(req: NextRequest) {
   const session = await auth()
@@ -16,6 +17,11 @@ export async function POST(req: NextRequest) {
 
   try {
     const body = await req.json()
+
+    if (!isValidYouTubeUrl(body.videoUrl)) {
+      return NextResponse.json({ error: 'Enter a valid YouTube link' }, { status: 400 })
+    }
+    body.videoUrl = body.videoUrl?.trim() || null
 
     const slug = slugify(body.title) + '-' + Date.now().toString(36)
 

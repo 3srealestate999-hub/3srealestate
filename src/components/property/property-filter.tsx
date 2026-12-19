@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
 
-const propertyTypes = ['FLAT', 'VILLA', 'PLOT', 'COMMERCIAL', 'LUXURY', 'RENTAL', 'AGRICULTURAL', 'RESIDENTIAL']
+const propertyTypes = ['FLAT', 'VILLA', 'PLOT', 'COMMERCIAL', 'LUXURY', 'RENTAL', 'AGRICULTURAL', 'RESIDENTIAL', 'KOTHI']
 const cities = ['Mohali', 'Chandigarh', 'Zirakpur', 'Kharar', 'New Chandigarh']
 const budgets = [
   { label: 'Under 30L', min: 0, max: 3000000 },

@@ -40,6 +40,7 @@ const typeColors: Record<string, string> = {
   RESIDENTIAL: 'bg-blue-500/20 text-blue-300',
   COMMERCIAL: 'bg-purple-500/20 text-purple-300',
   VILLA: 'bg-amber-500/20 text-amber-300',
+  KOTHI: 'bg-rose-500/20 text-rose-300',
   FLAT: 'bg-green-500/20 text-green-300',
   PLOT: 'bg-orange-500/20 text-orange-300',
   LUXURY: 'bg-gold-500/20 text-gold-300',
@@ -59,6 +60,8 @@ export function PropertyCard({ property, index = 0, className }: PropertyCardPro
     >
       {/* Image */}
       <div className="relative h-56 overflow-hidden">
+        {/* Clicking the cover image opens the property details page */}
+        <Link href={`/property/${property.slug}`} aria-label={`View ${property.title}`} className="absolute inset-0" />
         <Image
           src={property.coverImage}
           alt={property.title}

@@ -116,6 +116,7 @@ export default function AdminPropertiesPage() {
             <div key={p.id} className="bg-charcoal-900 border border-white/10 rounded-xl overflow-hidden hover:border-white/20 transition-colors">
               <div className="relative h-40">
                 <Image src={p.coverImage} alt={p.title} fill className="object-cover" sizes="400px" unoptimized />
+                <Link href={`/property/${p.slug}`} target="_blank" aria-label={`View ${p.title}`} className="absolute inset-0" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <div className="absolute top-2 left-2 flex gap-1.5">
                   {p.isFeatured && <span className="bg-gold-gradient text-white text-[10px] font-bold px-2 py-0.5 rounded-full">FEATURED</span>}

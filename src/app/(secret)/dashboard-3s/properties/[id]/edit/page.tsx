@@ -49,6 +49,7 @@ export default function EditPropertyPage({ params }: { params: { id: string } })
             locality: p.locality,
             address: p.address,
             builderName: p.builderName || '',
+            videoUrl: p.videoUrl || '',
             coverImage: p.coverImage,
             isFeatured: p.isFeatured,
             isLuxury: p.isLuxury,
@@ -142,7 +143,7 @@ export default function EditPropertyPage({ params }: { params: { id: string } })
             <div>
               <label className={labelCls}>Property Type *</label>
               <select {...register('type')} className={inputCls}>
-                {['FLAT','VILLA','PLOT','COMMERCIAL','LUXURY','RENTAL','AGRICULTURAL','RESIDENTIAL'].map((t) => (
+                {['FLAT','VILLA','PLOT','COMMERCIAL','LUXURY','RENTAL','AGRICULTURAL','RESIDENTIAL','KOTHI'].map((t) => (
                   <option key={t} value={t} className="bg-charcoal-800">{t}</option>
                 ))}
               </select>
@@ -275,7 +276,12 @@ export default function EditPropertyPage({ params }: { params: { id: string } })
               label="Additional Images (up to 10)"
             />
           </div>
-        </section>
+                  <div className="pt-4 border-t border-white/10">
+            <label className="block text-white/60 text-xs mb-1.5 font-medium uppercase tracking-wide">Property Tour Video (YouTube link)</label>
+            <input {...register('videoUrl')} placeholder="https://www.youtube.com/watch?v=..." className="w-full bg-charcoal-800 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-white/30 text-sm focus:outline-none focus:border-gold-500 transition-colors" />
+            {errors.videoUrl && <p className="text-red-400 text-xs mt-1">{errors.videoUrl.message}</p>}
+            <p className="text-white/30 text-xs mt-1">Shown on the property page. Leave empty for no video. Works with watch, youtu.be and Shorts links.</p>
+          </div>        </section>
 
         {/* Amenities */}
         <section className="bg-charcoal-900 border border-white/10 rounded-xl p-6 space-y-4">

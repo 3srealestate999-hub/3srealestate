@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { auth } from '@/lib/auth'
+import { isValidYouTubeUrl } from '@/lib/youtube'
 
 export async function GET(_: NextRequest, { params }: { params: { id: string } }) {
   const session = await auth()
@@ -20,6 +21,12 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 
   try {
     const body = await req.json()
+    if ('videoUrl' in body) {
+      if (!isValidYouTubeUrl(body.videoUrl)) {
+        return NextResponse.json({ error: 'Enter a valid YouTube link' }, { status: 400 })
+      }
+      body.videoUrl = body.videoUrl?.trim() || null
+    }
     const { amenities, images, ...propertyData } = body
 
     const property = await prisma.property.update({

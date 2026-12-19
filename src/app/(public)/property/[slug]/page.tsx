@@ -5,6 +5,8 @@ import { prisma } from '@/lib/prisma'
 import { formatPriceINR, formatDate } from '@/lib/utils'
 import { Bed, Bath, Car, Square, MapPin, CheckCircle, Phone, MessageCircle, Calendar, Building, Shield } from 'lucide-react'
 import { InquiryForm } from '@/components/property/inquiry-form'
+import { PropertyGallery } from '@/components/property/property-gallery'
+import { PropertyTourVideo } from '@/components/property/property-tour-video'
 import type { Metadata } from 'next'
 
 interface Props { params: { slug: string } }
@@ -34,7 +36,8 @@ export default async function PropertyDetailPage({ params }: Props) {
   if (!property) notFound()
 
   const price = property.priceLabel || formatPriceINR(property.price)
-  const allImages = [property.coverImage, ...property.images.map((i) => i.url)].slice(0, 6)
+  // Cover first, then every uploaded image (no duplicates)
+  const allImages = Array.from(new Set([property.coverImage, ...property.images.map((i) => i.url)]))
 
   return (
     <div className="bg-gray-50 min-h-screen">
@@ -54,13 +57,7 @@ export default async function PropertyDetailPage({ params }: Props) {
           {/* LEFT COLUMN */}
           <div className="lg:col-span-2 space-y-6">
             {/* Image gallery */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2 rounded-2xl overflow-hidden">
-              {allImages.map((src, i) => (
-                <div key={i} className={`relative bg-gray-200 ${i === 0 ? 'col-span-2 md:col-span-2 row-span-2 h-72 md:h-80' : 'h-36 md:h-[152px]'}`}>
-                  <Image src={src} alt={`${property.title} image ${i + 1}`} fill className="object-cover hover:scale-105 transition-transform duration-300" sizes="(max-width: 768px) 50vw, 33vw" />
-                </div>
-              ))}
-            </div>
+            <PropertyGallery images={allImages} title={property.title} />
 
             {/* Title and price */}
             <div className="bg-white rounded-xl p-6 border border-gray-100">
@@ -134,6 +131,9 @@ export default async function PropertyDetailPage({ params }: Props) {
               <h2 className="font-heading font-semibold text-xl text-charcoal-900 mb-4">About This Property</h2>
               <p className="text-gray-600 leading-relaxed whitespace-pre-line">{property.description}</p>
             </div>
+
+            {/* Property tour video */}
+            {property.videoUrl && <PropertyTourVideo url={property.videoUrl} title={property.title} />}
 
             {/* Amenities */}
             {property.amenities.length > 0 && (
