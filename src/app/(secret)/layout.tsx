@@ -1,11 +1,15 @@
 import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
+import { headers } from 'next/headers'
+import { getClientIp, isIpBlocked } from '@/lib/ip-block'
 import { AdminSidebar } from '@/components/admin/sidebar'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()
   if (!session) redirect('/login')
   if (!['ADMIN', 'SUPER_ADMIN', 'AGENT'].includes(session.user.role as string)) redirect('/')
+  // Blocked IPs lose access to the dashboard even with an existing session
+  if (await isIpBlocked(getClientIp(headers()))) redirect('/')
 
   return (
     <div className="flex min-h-screen bg-charcoal-950">

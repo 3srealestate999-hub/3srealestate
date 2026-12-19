@@ -7,6 +7,7 @@ import CredentialsProvider from 'next-auth/providers/credentials'
 import GoogleProvider from 'next-auth/providers/google'
 import bcrypt from 'bcryptjs'
 import { prisma } from './prisma'
+import { getClientIp, isIpBlocked } from './ip-block'
 
 export const authOptions: AuthOptions = {
   adapter: PrismaAdapter(prisma) as any,
@@ -23,8 +24,12 @@ export const authOptions: AuthOptions = {
         email: { label: 'Email', type: 'email' },
         password: { label: 'Password', type: 'password' },
       },
-      async authorize(credentials) {
+      async authorize(credentials, req) {
         if (!credentials?.email || !credentials?.password) return null
+
+        // Reject logins from IPs the super admin has blocked
+        const ip = getClientIp(req?.headers as any)
+        if (await isIpBlocked(ip)) return null
 
         const user = await prisma.user.findUnique({
           where: { email: credentials.email },
@@ -33,7 +38,23 @@ export const authOptions: AuthOptions = {
         if (!user || !user.password) return null
 
         const valid = await bcrypt.compare(credentials.password, user.password)
-        if (!valid) return null
+        if (!valid) {
+          // Record failed attempts against staff accounts (shown in Login Activity)
+          if (['ADMIN', 'SUPER_ADMIN', 'AGENT'].includes(user.role)) {
+            await prisma.activityLog
+              .create({
+                data: {
+                  userId: user.id,
+                  action: 'LOGIN_FAILED',
+                  entity: 'User',
+                  entityId: user.id,
+                  metadata: { ip, userAgent: String((req?.headers as any)?.['user-agent'] || 'Unknown'), email: user.email, role: user.role },
+                },
+              })
+              .catch(() => {})
+          }
+          return null
+        }
 
         return {
           id: user.id,
