@@ -13,25 +13,25 @@ export async function TestimonialsSection() {
   const testimonials = await getTestimonials()
 
   return (
-    <section className="py-20 bg-charcoal-950">
+    <section className="py-20 bg-gray-100 border-y border-gold-300/50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-14">
-          <p className="text-gold-400 text-sm font-semibold tracking-widest uppercase mb-2">Client Stories</p>
-          <h2 className="section-heading text-white mb-4">What Our Clients Say</h2>
+          <p className="text-gold-700 text-sm font-semibold tracking-widest uppercase mb-2">Client Stories</p>
+          <h2 className="section-heading text-charcoal-900 mb-4">What Our Clients Say</h2>
           <div className="gold-divider mx-auto" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {testimonials.map((t, i) => (
+          {testimonials.map((t) => (
             <div
               key={t.id}
-              className="bg-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/8 hover:border-gold-500/30 transition-all duration-300"
+              className="bg-white border border-gold-300/60 rounded-sm p-6 hover:border-gold-500 hover:shadow-luxury transition-all duration-300"
             >
-              <Quote className="w-8 h-8 text-gold-500/40 mb-4" />
-              <p className="text-white/70 text-sm leading-relaxed mb-6 italic">"{t.content}"</p>
+              <Quote className="w-8 h-8 text-gold-500/50 mb-4" />
+              <p className="text-gray-700 text-sm leading-relaxed mb-6 italic">&ldquo;{t.content}&rdquo;</p>
               <div className="flex items-center gap-1 mb-4">
                 {Array.from({ length: t.rating }).map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-gold-400 text-gold-400" />
+                  <Star key={i} className="w-4 h-4 fill-gold-500 text-gold-500" />
                 ))}
               </div>
               <div className="flex items-center gap-3">
@@ -39,8 +39,8 @@ export async function TestimonialsSection() {
                   {t.name.charAt(0)}
                 </div>
                 <div>
-                  <p className="text-white font-semibold text-sm">{t.name}</p>
-                  <p className="text-white/40 text-xs">{t.role}{t.company ? ` · ${t.company}` : ''}</p>
+                  <p className="text-charcoal-900 font-semibold text-sm">{t.name}</p>
+                  <p className="text-gray-500 text-xs">{t.role}{t.company ? ` · ${t.company}` : ''}</p>
                 </div>
               </div>
             </div>
@@ -49,14 +49,14 @@ export async function TestimonialsSection() {
 
         {/* Google rating */}
         <div className="mt-12 text-center">
-          <div className="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-6 py-3">
+          <div className="inline-flex items-center gap-3 bg-white border border-gold-300/60 rounded-full px-6 py-3 shadow-sm">
             <div className="flex gap-1">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-gold-400 text-gold-400" />
+                <Star key={i} className="w-4 h-4 fill-gold-500 text-gold-500" />
               ))}
             </div>
-            <span className="text-white font-semibold">4.9/5</span>
-            <span className="text-white/40 text-sm">from 200+ Google Reviews</span>
+            <span className="text-charcoal-900 font-semibold">4.9/5</span>
+            <span className="text-gray-500 text-sm">from 200+ Google Reviews</span>
           </div>
         </div>
       </div>

@@ -37,10 +37,10 @@ module.exports = {
           400: '#688275',
           500: '#476053',
           600: '#324a3f',
-          700: '#20382d',
-          800: '#162a21',
-          900: '#0f1e17',
-          950: '#0a1510',
+          700: '#27533f',
+          800: '#1f4434',
+          900: '#173628',
+          950: '#132d22',
         },
         // Warm stone neutrals (ivory/cream) replace the default cool greys
         gray: {
@@ -136,8 +136,8 @@ module.exports = {
       },
       backgroundImage: {
         'gold-gradient': 'linear-gradient(135deg, #b8975a 0%, #a07f45 50%, #85692f 100%)',
-        'dark-gradient': 'linear-gradient(135deg, #0a1510 0%, #162a21 100%)',
-        'luxury-gradient': 'linear-gradient(135deg, #0a1510 0%, #20382d 50%, #0a1510 100%)',
+        'dark-gradient': 'linear-gradient(135deg, #132d22 0%, #1f4434 100%)',
+        'luxury-gradient': 'linear-gradient(135deg, #132d22 0%, #27533f 50%, #132d22 100%)',
         'hero-overlay': 'linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.7) 100%)',
       },
       boxShadow: {

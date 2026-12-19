@@ -50,12 +50,12 @@ export async function FeaturedProperties() {
         )}
 
         {/* CTA Banner */}
-        <div className="mt-16 bg-charcoal-950 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-16 bg-gray-100 border border-gold-300/60 rounded-sm p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
           <div>
-            <h3 className="text-2xl md:text-3xl font-heading font-bold text-white mb-2">
+            <h3 className="text-2xl md:text-3xl font-heading font-bold text-charcoal-900 mb-2">
               Can't Find What You're Looking For?
             </h3>
-            <p className="text-white/60">
+            <p className="text-gray-600">
               Tell us your requirements. We'll find the perfect property for you within 24 hours.
             </p>
           </div>
@@ -64,11 +64,11 @@ export async function FeaturedProperties() {
               href={`https://wa.me/+918872520002?text=${encodeURIComponent('Hi! I need help finding a property in Tricity.')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold text-sm transition-colors"
+              className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-sm font-semibold text-sm transition-colors"
             >
               WhatsApp Us
             </a>
-            <Link href="/contact" className="btn-luxury px-6 py-3 text-sm rounded-lg">
+            <Link href="/contact" className="btn-luxury px-6 py-3 text-sm rounded-sm">
               Get Consultation
             </Link>
           </div>

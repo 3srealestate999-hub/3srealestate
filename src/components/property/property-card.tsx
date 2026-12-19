@@ -107,7 +107,7 @@ export function PropertyCard({ property, index = 0, className }: PropertyCardPro
         />
 
         {/* Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/45 via-transparent to-transparent" />
 
         {/* Top badges */}
         <div className="absolute top-3 left-3 flex flex-wrap gap-2">
@@ -161,7 +161,7 @@ export function PropertyCard({ property, index = 0, className }: PropertyCardPro
 
         {/* Price */}
         <div className="absolute bottom-3 right-3">
-          <div className="bg-charcoal-950/85 border border-gold-400/40 backdrop-blur-md rounded-sm px-3 py-1.5 shadow-sm">
+          <div className="bg-charcoal-900/85 border border-gold-400/40 backdrop-blur-md rounded-sm px-3 py-1.5 shadow-sm">
             <span className="text-gold-200 font-heading font-bold text-sm tracking-wide">{price}</span>
           </div>
         </div>

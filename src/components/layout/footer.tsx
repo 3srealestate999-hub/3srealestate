@@ -17,7 +17,7 @@ export function Footer({ config }: FooterProps) {
   const youtubeUrl = config?.youtubeUrl || 'https://youtube.com/@3srealestate'
   const facebookUrl = config?.facebookUrl || 'https://facebook.com/3srealestate'
   return (
-    <footer className="bg-charcoal-950 text-white">
+    <footer className="bg-charcoal-900 text-white">
       {/* Main footer */}
       <div className="container mx-auto px-4 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">

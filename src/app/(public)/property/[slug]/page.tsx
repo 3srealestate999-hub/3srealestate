@@ -186,7 +186,7 @@ export default async function PropertyDetailPage({ params }: Props) {
             <div className="bg-white rounded-xl p-5 border border-gray-100 sticky top-24">
               <p className="text-xs text-gray-400 uppercase tracking-widest mb-4">Interested? Contact Us</p>
               <div className="flex flex-col gap-3 mb-5">
-                <a href="tel:+919876543210" className="flex items-center justify-center gap-2 bg-charcoal-950 text-white font-semibold py-3 rounded-lg hover:bg-charcoal-800 transition-colors text-sm">
+                <a href="tel:+919876543210" className="flex items-center justify-center gap-2 bg-charcoal-800 text-white font-semibold py-3 rounded-sm hover:bg-charcoal-700 transition-colors text-sm">
                   <Phone className="w-4 h-4" /> Call Agent
                 </a>
                 <a

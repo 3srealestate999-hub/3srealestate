@@ -47,7 +47,7 @@ export function CTASection() {
               </a>
               <Link
                 href="/contact?action=appointment"
-                className="flex items-center gap-2 bg-charcoal-950 text-white font-semibold px-7 py-3.5 rounded-lg hover:bg-charcoal-800 transition-colors shadow-lg"
+                className="flex items-center gap-2 bg-charcoal-800 text-white font-semibold px-7 py-3.5 rounded-sm hover:bg-charcoal-700 transition-colors shadow-lg"
               >
                 <Calendar className="w-5 h-5" />
                 Book Site Visit
