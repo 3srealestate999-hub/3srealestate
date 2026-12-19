@@ -13,6 +13,7 @@ import { Navbar } from '@/components/layout/navbar'
 import { Footer } from '@/components/layout/footer'
 import { FloatingActions } from '@/components/shared/floating-actions'
 import { getLiveConfig } from '@/lib/site-config'
+import { ScrollProgress } from '@/components/shared/scroll-progress'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <ScrollProgress />
       <Navbar config={config} />
       <main>
         <HeroSection />

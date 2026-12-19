@@ -55,7 +55,7 @@ export async function sendLeadNotification(data: {
 
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #f9f9f9; padding: 20px;">
-      <div style="background: linear-gradient(135deg, #d4960a, #b07407); padding: 24px; border-radius: 12px 12px 0 0; text-align: center;">
+      <div style="background: linear-gradient(135deg, #0d9488, #0f766e); padding: 24px; border-radius: 12px 12px 0 0; text-align: center;">
         <h1 style="color: white; margin: 0; font-size: 24px;">🏠 New Lead Alert!</h1>
         <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0;">3S Real Estate — New Customer Inquiry</p>
       </div>
@@ -74,7 +74,7 @@ export async function sendLeadNotification(data: {
           <tr style="border-bottom: 1px solid #f3f4f6;">
             <td style="padding: 10px 0; color: #6b7280; font-size: 14px;">📞 Phone</td>
             <td style="padding: 10px 0; font-size: 14px;">
-              <a href="tel:${data.phone}" style="color: #d4960a; font-weight: 600;">${data.phone}</a>
+              <a href="tel:${data.phone}" style="color: #0d9488; font-weight: 600;">${data.phone}</a>
             </td>
           </tr>
           <tr style="border-bottom: 1px solid #f3f4f6;">
@@ -101,7 +101,7 @@ export async function sendLeadNotification(data: {
 
         <div style="margin-top: 24px; padding: 16px; background: #f9fafb; border-radius: 8px; text-align: center;">
           <p style="color: #6b7280; font-size: 13px; margin: 0 0 12px;">⏰ Received at: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</p>
-          <a href="tel:${data.phone}" style="background: linear-gradient(135deg, #d4960a, #b07407); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; margin: 4px;">
+          <a href="tel:${data.phone}" style="background: linear-gradient(135deg, #0d9488, #0f766e); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; margin: 4px;">
             📞 Call Now
           </a>
           <a href="https://wa.me/${data.phone.replace(/[^0-9]/g, '')}?text=Hi ${encodeURIComponent(data.fullName)}, I'm calling from 3S Real Estate regarding your property inquiry." style="background: #22c55e; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; margin: 4px;">
@@ -129,15 +129,15 @@ export async function sendInquiryNotification(data: {
 }): Promise<boolean> {
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #f9f9f9; padding: 20px;">
-      <div style="background: linear-gradient(135deg, #d4960a, #b07407); padding: 24px; border-radius: 12px 12px 0 0; text-align: center;">
+      <div style="background: linear-gradient(135deg, #0d9488, #0f766e); padding: 24px; border-radius: 12px 12px 0 0; text-align: center;">
         <h1 style="color: white; margin: 0; font-size: 24px;">💬 New Property Inquiry!</h1>
         <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0;">Someone is interested in a property</p>
       </div>
 
       <div style="background: white; padding: 24px; border-radius: 0 0 12px 12px; border: 1px solid #e5e7eb;">
         ${data.propertyTitle ? `
-        <div style="background: #fef9ee; border: 1px solid #d4960a40; border-radius: 8px; padding: 12px; margin-bottom: 20px;">
-          <p style="color: #d4960a; font-weight: bold; margin: 0; font-size: 14px;">🏠 Property: ${data.propertyTitle}</p>
+        <div style="background: #fef9ee; border: 1px solid #0d948840; border-radius: 8px; padding: 12px; margin-bottom: 20px;">
+          <p style="color: #0d9488; font-weight: bold; margin: 0; font-size: 14px;">🏠 Property: ${data.propertyTitle}</p>
         </div>` : ''}
 
         <table style="width: 100%; border-collapse: collapse;">
@@ -148,7 +148,7 @@ export async function sendInquiryNotification(data: {
           <tr style="border-bottom: 1px solid #f3f4f6;">
             <td style="padding: 10px 0; color: #6b7280; font-size: 14px;">📞 Phone</td>
             <td style="padding: 10px 0; font-size: 14px;">
-              <a href="tel:${data.phone}" style="color: #d4960a; font-weight: 600;">${data.phone}</a>
+              <a href="tel:${data.phone}" style="color: #0d9488; font-weight: 600;">${data.phone}</a>
             </td>
           </tr>
           <tr style="border-bottom: 1px solid #f3f4f6;">
@@ -163,7 +163,7 @@ export async function sendInquiryNotification(data: {
 
         <div style="margin-top: 24px; padding: 16px; background: #f9fafb; border-radius: 8px; text-align: center;">
           <p style="color: #6b7280; font-size: 13px; margin: 0 0 12px;">⏰ ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</p>
-          <a href="tel:${data.phone}" style="background: linear-gradient(135deg, #d4960a, #b07407); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; margin: 4px;">
+          <a href="tel:${data.phone}" style="background: linear-gradient(135deg, #0d9488, #0f766e); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; margin: 4px;">
             📞 Call Now
           </a>
           <a href="https://wa.me/${data.phone.replace(/[^0-9]/g, '')}" style="background: #22c55e; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; margin: 4px;">
@@ -187,7 +187,7 @@ export async function sendContactNotification(data: {
 }): Promise<boolean> {
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #f9f9f9; padding: 20px;">
-      <div style="background: linear-gradient(135deg, #d4960a, #b07407); padding: 24px; border-radius: 12px 12px 0 0; text-align: center;">
+      <div style="background: linear-gradient(135deg, #0d9488, #0f766e); padding: 24px; border-radius: 12px 12px 0 0; text-align: center;">
         <h1 style="color: white; margin: 0; font-size: 24px;">📩 New Contact Form</h1>
         <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0;">Someone reached out via contact form</p>
       </div>
@@ -201,7 +201,7 @@ export async function sendContactNotification(data: {
           <tr style="border-bottom: 1px solid #f3f4f6;">
             <td style="padding: 10px 0; color: #6b7280; font-size: 14px;">📞 Phone</td>
             <td style="padding: 10px 0; font-size: 14px;">
-              <a href="tel:${data.phone}" style="color: #d4960a; font-weight: 600;">${data.phone}</a>
+              <a href="tel:${data.phone}" style="color: #0d9488; font-weight: 600;">${data.phone}</a>
             </td>
           </tr>
           <tr style="border-bottom: 1px solid #f3f4f6;">
@@ -220,7 +220,7 @@ export async function sendContactNotification(data: {
 
         <div style="margin-top: 24px; padding: 16px; background: #f9fafb; border-radius: 8px; text-align: center;">
           <p style="color: #6b7280; font-size: 13px; margin: 0 0 12px;">⏰ ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</p>
-          <a href="tel:${data.phone}" style="background: linear-gradient(135deg, #d4960a, #b07407); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; margin: 4px;">
+          <a href="tel:${data.phone}" style="background: linear-gradient(135deg, #0d9488, #0f766e); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; margin: 4px;">
             📞 Call Now
           </a>
           <a href="https://wa.me/${data.phone.replace(/[^0-9]/g, '')}" style="background: #22c55e; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; margin: 4px;">

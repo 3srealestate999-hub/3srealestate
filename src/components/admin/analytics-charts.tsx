@@ -2,7 +2,7 @@
 
 import { BarChart, Bar, PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 
-const COLORS = ['#f5b812', '#ef4444', '#3b82f6', '#8b5cf6', '#10b981', '#f97316']
+const COLORS = ['#14b8a6', '#ef4444', '#3b82f6', '#8b5cf6', '#10b981', '#f97316']
 
 interface Props {
   data: {
@@ -27,7 +27,7 @@ export function AnalyticsCharts({ data }: Props) {
             <CartesianGrid strokeDasharray="3 3" {...gridStyle} />
             <XAxis dataKey="month" tick={chartTextStyle} />
             <YAxis tick={chartTextStyle} />
-            <Tooltip contentStyle={{ backgroundColor: '#1a1a1a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', color: '#fff' }} />
+            <Tooltip contentStyle={{ backgroundColor: '#142142', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', color: '#fff' }} />
             <Legend wrapperStyle={{ color: 'rgba(255,255,255,0.5)', fontSize: 12 }} />
             <Bar dataKey="hot" fill="#ef4444" name="Hot" radius={[4, 4, 0, 0]} />
             <Bar dataKey="warm" fill="#f97316" name="Warm" radius={[4, 4, 0, 0]} />
@@ -45,7 +45,7 @@ export function AnalyticsCharts({ data }: Props) {
               <Pie data={data.leadsByScore} cx="50%" cy="50%" innerRadius={50} outerRadius={80} dataKey="value" label={({ name, value }) => `${name}: ${value}`} labelLine={false}>
                 {data.leadsByScore.map((_, i) => <Cell key={i} fill={['#ef4444', '#f97316', '#3b82f6'][i]} />)}
               </Pie>
-              <Tooltip contentStyle={{ backgroundColor: '#1a1a1a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', color: '#fff' }} />
+              <Tooltip contentStyle={{ backgroundColor: '#142142', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', color: '#fff' }} />
             </PieChart>
           </ResponsiveContainer>
         </div>
@@ -58,7 +58,7 @@ export function AnalyticsCharts({ data }: Props) {
               <Pie data={data.propertiesByType} cx="50%" cy="50%" outerRadius={80} dataKey="value" label={({ name }) => name}>
                 {data.propertiesByType.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
               </Pie>
-              <Tooltip contentStyle={{ backgroundColor: '#1a1a1a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', color: '#fff' }} />
+              <Tooltip contentStyle={{ backgroundColor: '#142142', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', color: '#fff' }} />
             </PieChart>
           </ResponsiveContainer>
         </div>
