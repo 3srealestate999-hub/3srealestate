@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-export function middleware(req: NextRequest) {
+export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl
 
   const sessionToken =
@@ -17,6 +17,22 @@ export function middleware(req: NextRequest) {
     if (!sessionToken) {
       return NextResponse.redirect(new URL('/login', req.url))
     }
+
+    // Runs on every dashboard request (including client-side navigations):
+    // if this session's IP was blocked by the super admin, end the session now.
+    try {
+      const fwd = req.headers.get('x-forwarded-for')
+      const res = await fetch(new URL('/api/auth/status', req.url), {
+        headers: {
+          cookie: req.headers.get('cookie') || '',
+          ...(fwd ? { 'x-forwarded-for': fwd } : {}),
+          ...(req.headers.get('x-real-ip') ? { 'x-real-ip': req.headers.get('x-real-ip')! } : {}),
+        },
+        cache: 'no-store',
+      })
+      const data = await res.json()
+      if (data?.blocked) return NextResponse.redirect(new URL('/api/auth/session-ended', req.url))
+    } catch {}
   }
 
   return NextResponse.next()
