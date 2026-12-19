@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
-import { getBlockedIps, saveBlockedIps, getClientIp, isValidIp } from '@/lib/ip-block'
+import { getBlockedIps, saveBlockedIps, isValidIp } from '@/lib/ip-block'
 
 async function guard() {
   const session = await auth()
@@ -15,9 +15,7 @@ export async function POST(req: NextRequest) {
   const reason = typeof body?.reason === 'string' ? body.reason.slice(0, 200) : undefined
 
   if (!isValidIp(ip)) return NextResponse.json({ error: 'Invalid IP address' }, { status: 400 })
-  if (ip === getClientIp(req.headers)) {
-    return NextResponse.json({ error: "You can't block your own current IP" }, { status: 400 })
-  }
+  // Super admins are exempt from IP blocks, so blocking a shared IP never locks you out
 
   const list = await getBlockedIps()
   if (!list.some((b) => b.ip === ip)) {

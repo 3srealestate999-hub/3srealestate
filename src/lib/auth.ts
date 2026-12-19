@@ -30,13 +30,15 @@ export const authOptions: AuthOptions = {
 
         // Reject logins from IPs the super admin has blocked
         const ip = getClientIp(req?.headers as any)
-        if (await isIpBlocked(ip)) return null
 
         const user = await prisma.user.findUnique({
           where: { email: credentials.email },
         })
 
         if (!user || !user.password) return null
+
+        // Blocked IPs cannot sign in (super admins are exempt so they can't be locked out)
+        if (user.role !== 'SUPER_ADMIN' && (await isIpBlocked(ip))) return null
 
         const valid = await bcrypt.compare(credentials.password, user.password)
         if (!valid) {
@@ -91,7 +93,7 @@ export const auth = async () => {
   const session = await getServerSession(authOptions)
   if (!session) return session
   try {
-    if (await isIpBlocked(getClientIp(headers()))) return null
+    if (session.user.role !== 'SUPER_ADMIN' && (await isIpBlocked(getClientIp(headers())))) return null
   } catch {}
   return session
 }

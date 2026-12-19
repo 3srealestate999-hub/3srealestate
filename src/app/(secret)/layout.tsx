@@ -1,4 +1,5 @@
-import { auth } from '@/lib/auth'
+import { auth, authOptions } from '@/lib/auth'
+import { getServerSession } from 'next-auth/next'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import { getClientIp, isIpBlocked } from '@/lib/ip-block'
@@ -7,7 +8,10 @@ import { BlockWatcher } from '@/components/admin/block-watcher'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   // Blocked IP: end the session (cookie is cleared by this route)
-  if (await isIpBlocked(getClientIp(headers()))) redirect('/api/auth/session-ended')
+  const raw = await getServerSession(authOptions)
+  if (raw && raw.user.role !== 'SUPER_ADMIN' && (await isIpBlocked(getClientIp(headers())))) {
+    redirect('/api/auth/session-ended')
+  }
   const session = await auth()
   if (!session) redirect('/login')
   if (!['ADMIN', 'SUPER_ADMIN', 'AGENT'].includes(session.user.role as string)) redirect('/')
