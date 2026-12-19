@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
-import { getClientIp, isIpBlocked } from '@/lib/ip-block'
+import { getClientIp, isIpBlocked, isUserDisabled } from '@/lib/ip-block'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,6 +11,6 @@ export async function GET(req: NextRequest) {
   const blocked =
     !!session &&
     session.user.role !== 'SUPER_ADMIN' &&
-    (await isIpBlocked(getClientIp(req.headers)))
+    ((await isIpBlocked(getClientIp(req.headers))) || (await isUserDisabled(session.user.id)))
   return NextResponse.json({ blocked }, { headers: { 'Cache-Control': 'no-store' } })
 }

@@ -1,16 +1,39 @@
 'use client'
 
 import { useState } from 'react'
-import { Loader2, KeyRound, CheckCircle2 } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { Loader2, KeyRound, CheckCircle2, UserX, UserCheck } from 'lucide-react'
 
 interface AdminUser {
   id: string
   name: string | null
   email: string
   role: string
+  disabled?: boolean
 }
 
 function Row({ user }: { user: AdminUser }) {
+  const router = useRouter()
+  const [toggling, setToggling] = useState(false)
+  const toggleDisabled = async () => {
+    const next = !user.disabled
+    if (next && !window.confirm('Disable ' + (user.name || user.email) + '? They will be signed out immediately and cannot log in until re-enabled.')) return
+    setToggling(true)
+    try {
+      const res = await fetch('/api/admin/users/' + user.id + '/status', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ disabled: next }),
+      })
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Failed')
+      router.refresh()
+    } catch (e: any) {
+      alert(e.message)
+    } finally {
+      setToggling(false)
+    }
+  }
+
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
   const [saving, setSaving] = useState(false)
@@ -48,9 +71,10 @@ function Row({ user }: { user: AdminUser }) {
           <p className="text-white font-semibold">{user.name || user.email}</p>
           <p className="text-white/40 text-xs">{user.email}</p>
         </div>
-        <span className="text-xs text-gold-400 border border-gold-500/20 bg-gold-500/10 rounded px-2 py-1">
-          {user.role.replace('_', ' ')}
-        </span>
+        <div className="flex items-center gap-2">
+          {user.disabled && <span className="text-xs text-red-400 border border-red-500/30 bg-red-500/10 rounded px-2 py-1">Disabled</span>}
+          <span className="text-xs text-gold-400 border border-gold-500/20 bg-gold-500/10 rounded px-2 py-1">{user.role.replace('_', ' ')}</span>
+        </div>
       </div>
       <div className="grid sm:grid-cols-2 gap-3">
         <input type="password" autoComplete="new-password" value={password}

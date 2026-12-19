@@ -51,3 +51,34 @@ export async function isIpBlocked(ip: string): Promise<boolean> {
   if (!ip || ip === 'Unknown') return false
   return (await getBlockedIps()).some((b) => b.ip === ip)
 }
+
+// ---- Disabled accounts (per-user block; ends their sessions and stops login) ----
+const USERS_KEY = 'disabled_users'
+
+export async function getDisabledUserIds(): Promise<string[]> {
+  try {
+    const row = await prisma.siteSettings.findUnique({ where: { key: USERS_KEY } })
+    if (!row?.value) return []
+    const parsed = JSON.parse(row.value)
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+export async function setUserDisabled(userId: string, disabled: boolean) {
+  const set = new Set(await getDisabledUserIds())
+  if (disabled) set.add(userId)
+  else set.delete(userId)
+  const value = JSON.stringify(Array.from(set))
+  await prisma.siteSettings.upsert({
+    where: { key: USERS_KEY },
+    update: { value },
+    create: { key: USERS_KEY, value },
+  })
+}
+
+export async function isUserDisabled(userId?: string | null): Promise<boolean> {
+  if (!userId) return false
+  return (await getDisabledUserIds()).includes(userId)
+}

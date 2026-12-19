@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
 import { auth } from '@/lib/auth'
+import { getDisabledUserIds } from '@/lib/ip-block'
 import { AdminPasswords } from '@/components/admin/admin-passwords'
 import { MyPasswordForm } from '@/components/admin/my-password-form'
 
@@ -18,6 +19,9 @@ export default async function AdminPasswordsPage() {
     orderBy: [{ role: 'asc' }, { email: 'asc' }],
   })
 
+  const disabledIds = new Set(await getDisabledUserIds())
+  const usersWithStatus = users.map((u) => ({ ...u, disabled: disabledIds.has(u.id) }))
+
   return (
     <div className="space-y-6 max-w-2xl">
       <div>
@@ -25,7 +29,7 @@ export default async function AdminPasswordsPage() {
         <p className="text-white/40 text-sm mt-1">Change your own password and reset passwords for admin and agent accounts</p>
       </div>
       <MyPasswordForm />
-      <AdminPasswords users={users} />
+      <AdminPasswords users={usersWithStatus} />
     </div>
   )
 }

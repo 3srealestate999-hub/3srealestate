@@ -8,7 +8,7 @@ import GoogleProvider from 'next-auth/providers/google'
 import bcrypt from 'bcryptjs'
 import { prisma } from './prisma'
 import { headers } from 'next/headers'
-import { getClientIp, isIpBlocked } from './ip-block'
+import { getClientIp, isIpBlocked, isUserDisabled } from './ip-block'
 
 export const authOptions: AuthOptions = {
   adapter: PrismaAdapter(prisma) as any,
@@ -39,6 +39,8 @@ export const authOptions: AuthOptions = {
 
         // Blocked IPs cannot sign in (super admins are exempt so they can't be locked out)
         if (user.role !== 'SUPER_ADMIN' && (await isIpBlocked(ip))) return null
+        // Disabled accounts cannot sign in
+        if (user.role !== 'SUPER_ADMIN' && (await isUserDisabled(user.id))) return null
 
         const valid = await bcrypt.compare(credentials.password, user.password)
         if (!valid) {
@@ -93,7 +95,10 @@ export const auth = async () => {
   const session = await getServerSession(authOptions)
   if (!session) return session
   try {
-    if (session.user.role !== 'SUPER_ADMIN' && (await isIpBlocked(getClientIp(headers())))) return null
+    if (session.user.role !== 'SUPER_ADMIN') {
+      if (await isIpBlocked(getClientIp(headers()))) return null
+      if (await isUserDisabled(session.user.id)) return null
+    }
   } catch {}
   return session
 }
